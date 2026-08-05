@@ -1,21 +1,29 @@
 * {
-  box-sizing: border-box;
 }
 body {
-  width: 100vh;
+  /*or 100vh depending on screen size. Thi is important for the padding formula*/
+  margin: 0;
 }
 #container {
+  width: 100vh;
+  height: 100vh;
   display: flex;
-  flex: auto;
   flex-wrap: wrap;
-  justify-content: space-around;
-  border: solid blueviolet;
+  justify-content: flex-start;
+  align-content: flex-start;
+  border: solid white;
+  background: white;
+  gap: 8px;
 }
 
 #container div {
   background-color: aqua;
-  margin: 10px;
-  /* padding: 20px; */
-  display: flex;
-  flex: auto;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  flex-shrink: 0;
 }
+
+/* button {
+  padding: 10px;
+} */

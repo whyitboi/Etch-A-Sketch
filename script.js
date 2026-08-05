@@ -1,43 +1,56 @@
 "use strict";
 const container = document.querySelector("#container");
 let defaultGrid = 16;
+let divSize = (container.clientWidth - 8 * (defaultGrid - 1)) / defaultGrid; //8 is the gap.
 
 //create the new grid button
 const newPad = document.createElement("button");
 newPad.textContent = "Create new Sketch Pad";
 document.querySelector("body").insertBefore(newPad, container);
 
+//this function draws the divs
+function drawDivs(size) {
+  for (let i = 1; i <= size; i++) {
+    for (let j = 1; j <= size; j++) {
+      let div = document.createElement("div");
+      div.setAttribute("id", `${i}${j}`);
+      div.style.width = `${divSize}px`;
+      div.style.height = `${divSize}px`;
+      container.appendChild(div);
+    }
+  }
+}
+
 //add event handler thet adjust grid
 newPad.addEventListener("click", () => {
   defaultGrid = parseInt(prompt("Enter new grid size. Max 100", 16));
-  container.innerHTML = "";
-  for (let i = 1; i <= defaultGrid; i++) {
-    for (let j = 1; j <= defaultGrid; j++) {
-      let div = document.createElement("div");
-      let newPadding = 30 * (16 / defaultGrid) - 10; //formula to adjust padding of the created divs
-      div.setAttribute("id", `${i}${j}`);
-      div.style.padding = `${newPadding}px`;
-      container.appendChild(div);
+  if (defaultGrid > 100) {
+    alert("Maximum of 100 x 100 Grid");
+  } else {
+    container.replaceChildren();
+    divSize = (container.clientWidth - 8 * (defaultGrid - 1)) / defaultGrid; //recalculate div size
+
+    for (let row = 1; row <= defaultGrid; row++) {
+      for (let column = 1; column <= defaultGrid; column++) {
+        let div = document.createElement("div");
+
+        div.style.width = `${divSize}px`;
+        div.style.height = `${divSize}px`;
+        container.appendChild(div);
+        div.addEventListener("mouseenter", () => {
+          div.style.backgroundColor = "black";
+        });
+      }
     }
   }
 });
 
-//use nested for loop to create 16*16 divs
-
-for (let i = 1; i <= defaultGrid; i++) {
-  for (let j = 1; j <= defaultGrid; j++) {
-    let div = document.createElement("div");
-    div.setAttribute("id", `${i}${j}`);
-    div.style.padding = "20px";
-    div.style.margin = "10px";
-    container.appendChild(div);
-  }
-}
+drawDivs(defaultGrid);
 
 //add event listener to the divs
 let divs = document.querySelectorAll("#container div");
 divs.forEach((div) => {
-  div.addEventListener("mouseover", () => {
+  div.addEventListener("mouseenter", () => {
     div.style.backgroundColor = "black";
   });
 });
