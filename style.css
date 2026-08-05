@@ -9,10 +9,13 @@ body {
   flex: auto;
   flex-wrap: wrap;
   justify-content: space-around;
+  border: solid blueviolet;
 }
 
 #container div {
   background-color: aqua;
   margin: 10px;
-  padding: 20px;
+  /* padding: 20px; */
+  display: flex;
+  flex: auto;
 }
