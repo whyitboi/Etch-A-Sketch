@@ -1,0 +1,18 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 100vh;
+}
+#container {
+  display: flex;
+  flex: auto;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+#container div {
+  background-color: aqua;
+  margin: 10px;
+  padding: 20px;
+}
