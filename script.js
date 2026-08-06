@@ -20,6 +20,13 @@ function drawDivs(size) {
     }
   }
 }
+function rGB() {
+  let RGB = [];
+  for (let k = 0; k < 3; k++) {
+    RGB.push(Math.floor(Math.random() * 256));
+  }
+  return RGB;
+}
 
 //add event handler thet adjust grid
 newPad.addEventListener("click", () => {
@@ -38,7 +45,8 @@ newPad.addEventListener("click", () => {
         div.style.height = `${divSize}px`;
         container.appendChild(div);
         div.addEventListener("mouseenter", () => {
-          div.style.backgroundColor = "black";
+          let RGB = rGB();
+          div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]})`; //implements RGB randomization through rGB()
         });
       }
     }
@@ -51,6 +59,7 @@ drawDivs(defaultGrid);
 let divs = document.querySelectorAll("#container div");
 divs.forEach((div) => {
   div.addEventListener("mouseenter", () => {
-    div.style.backgroundColor = "black";
+    let RGB = rGB();
+    div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]})`;
   });
 });

@@ -24,6 +24,8 @@ body {
   flex-shrink: 0;
 }
 
-/* button {
+button {
   padding: 10px;
-} */
+  border-radius: 8px;
+  background-color: gainsboro;
+}
