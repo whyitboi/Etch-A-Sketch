@@ -20,12 +20,12 @@ function drawDivs(size) {
     }
   }
 }
-function rGB() {
-  let RGB = [];
-  for (let k = 0; k < 3; k++) {
-    RGB.push(Math.floor(Math.random() * 256));
-  }
-  return RGB;
+function rGB(divId) {
+  let opacityDiv = document.getElementById(`divId`);
+  let color = opacityDiv.style.backgroundColor;
+  //console.log(opacityDiv.style.backgroundColor);
+  color = color.replace("rgba(", "").replace(")", "").split(",");
+  console.log(color.pop());
 }
 
 //add event handler thet adjust grid
@@ -46,7 +46,7 @@ newPad.addEventListener("click", () => {
         container.appendChild(div);
         div.addEventListener("mouseenter", () => {
           let RGB = rGB();
-          div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]})`; //implements RGB randomization through rGB()
+          div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]},${RGB[3]})`; //implements RGB randomization through rGB()
         });
       }
     }
@@ -59,7 +59,19 @@ drawDivs(defaultGrid);
 let divs = document.querySelectorAll("#container div");
 divs.forEach((div) => {
   div.addEventListener("mouseenter", () => {
-    let RGB = rGB();
-    div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]})`;
+    let RGB = rGB(div.id);
+    // div.style.backgroundColor = `rgb(${RGB[0]},${RGB[1]},${RGB[2]},${RGB[3]})`;
+
+    // let opcNew = 0;
+    // if (color[3] + 0.1 > 1.0) {
+    //   opcNew = color[3];
+    // } else opcNew = color[3] + 0.1;
+    // opcNew = Number(color.toPrecision(1));
+
+    // console.log(RGB[3]);
+    // console.log(opcNew);
   });
 });
+
+// let opacityDiv = document.getElementById(`${div.id}`)
+// opacityDiv.style.backgroundColor = `rgb(0, 255, 255, ${count})`
